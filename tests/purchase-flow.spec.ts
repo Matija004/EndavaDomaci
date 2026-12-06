@@ -31,11 +31,10 @@ test('E2E: login -> dodavanje u korpu -> checkout -> porudzbina -> logout', asyn
 
   await test.step('Checkout - unos podataka', async () => {
     await cartPage.checkout();
-    await checkoutPage.fillInformation('Marko', 'Markovic', '11070');
+    await checkoutPage.fillInformation('Matija', 'Jovanovic', '11080');
   });
 
   await test.step('Checkout - pregled porudzbine', async () => {
-    // 29.99 + 9.99 = 39.98; tax 8% = 3.20; total = 43.18
     await checkoutPage.expectOverview(products, '$39.98', '$3.20', '$43.18');
     await checkoutPage.finish();
   });
